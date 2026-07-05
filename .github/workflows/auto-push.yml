@@ -1,0 +1,31 @@
+name: Auto Push Notification
+
+# This workflow runs AFTER a push lands on main
+# It sends a summary of what changed (simulating auto-push awareness)
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    name: Summarize Push
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need previous commit to diff
+
+      - name: Show what changed
+        run: |
+          echo "=== FILES CHANGED IN THIS PUSH ==="
+          git diff --name-only HEAD~1 HEAD
+
+          echo ""
+          echo "=== COMMIT MESSAGE ==="
+          git log -1 --pretty=%B
+
+          echo ""
+          echo "=== AUTHOR ==="
+          git log -1 --pretty="%an <%ae>"

@@ -1,0 +1,54 @@
+name: CI Pipeline
+
+# Runs on every push and every Pull Request targeting main
+on:
+  push:
+    branches: ["*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download your repo code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # Step 3: Install dependencies (npm install)
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Run your tests
+      - name: Run tests
+        run: npm test
+
+  # This job only runs on Pull Requests — acts as a PR check
+  pr-check:
+    name: PR Quality Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests (PR must pass to merge)
+        run: npm test

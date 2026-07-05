@@ -1,0 +1,12 @@
+{
+  "name": "git-automation-demo",
+  "version": "1.0.0",
+  "description": "A demo project to learn git automation with Claude",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
