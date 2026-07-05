@@ -37,6 +37,24 @@ Examples:
 - .github/workflows/       → CI/CD pipelines (do not modify unless asked)
 - scripts/auto-commit.sh   → commit + push automation script
 
+## Testing Rules (Claude must follow these every time)
+
+### For every new function, always write 4 test cases:
+1. **Happy path**     → normal valid input works correctly
+2. **Zero**           → how does the function handle zero?
+3. **Negative input** → throw Error("Input must be positive")
+4. **Edge case**      → very large number, decimal, etc.
+
+### Error message format (must be exact):
+- Division by zero   → "Cannot divide by zero"
+- Negative input     → "Input must be positive"
+- Zero total         → "Total cannot be zero"
+
+### Never write a function without a test.
+### Never write a test without importing the function in require().
+
+---
+
 ## How to Add a New Feature
 1. Create branch: `git checkout -b feat/function-name`
 2. Add function to src/calculator.js
