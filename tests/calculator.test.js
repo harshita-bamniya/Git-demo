@@ -19,3 +19,15 @@ test("divides two numbers", () => {
 test("throws on divide by zero", () => {
   expect(() => divide(5, 0)).toThrow("Cannot divide by zero");
 });
+
+test("raises base to power", () => {
+  expect(power(2, 10)).toBe(1024);
+});
+
+test("calculates percentage", () => {
+  expect(percentage(50, 200)).toBe(25);
+});
+
+test("throws when percentage total is zero", () => {
+  expect(() => percentage(10, 0)).toThrow("Total cannot be zero");
+});

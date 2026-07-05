@@ -15,4 +15,13 @@ function divide(a, b) {
   return a / b;
 }
 
-module.exports = { add, subtract, multiply, divide };
+function power(base, exp) {
+  return Math.pow(base, exp);
+}
+
+function percentage(value, total) {
+  if (total === 0) throw new Error("Total cannot be zero");
+  return (value / total) * 100;
+}
+
+module.exports = { add, subtract, multiply, divide, power, percentage };
